@@ -2,8 +2,8 @@ const main=document.querySelector('main'), viewer=document.querySelector('dialog
 const byCover=n=>albums.find(a=>a.photos[0]===n)
 const featured=[13,5,9,4,6].map(byCover)
 const portfolio=[9,5,8,4,10,3,6,2,12,1,7,11].map(byCover)
-portfolio.unshift(...albums.filter(a=>['Band','Sports','Personal'].includes(a.category)))
-const categories=['All','Weddings','Engagements','Sports','Band']
+portfolio.unshift(...albums.filter(a=>a.category==='Personal'))
+const categories=['All','Weddings','Engagements']
 if(portfolio.some(a=>a.category==='Personal'))categories.push('Personal')
 let slide=0,photo=0,current
 const file=(n,small=false)=>'img/'+n+(small?'s':'')+'.jpg'
@@ -49,7 +49,7 @@ function home(category){
  const cards=selected.map(a=>`<a href="#${a.id}"><span class="frame"><img src="${file(a.photos[0],true)}" alt="" loading="lazy"></span><h3>${a.title}</h3>${meta(a)}</a>`).join('')
  main.innerHTML=`<div class="hero"><img alt="" fetchpriority="high"><div class="caption" aria-live="polite"></div><div class="steps"></div></div>
  <section id="portfolio"><div class="bar"><h2>Selected Work</h2><div class="filters">${categories.map(c=>`<a class="${category===c?'active':''}" href="#${c}">${c}</a>`).join('')}</div></div>
- ${cards?'<div class="grid">'+cards+'</div>':`<p class="empty">${category==='Band'?'My son’s band performances are part of my photography these days.':'I still bring my camera to the sidelines for game days.'} No public albums here yet.</p><p class="empty"><a href="#archive">Browse the archive</a></p>`}</section>`
+ <div class="grid">${cards}</div></section>`
  showSlide()
  swipe(document.querySelector('.hero'),showSlide)
 }
